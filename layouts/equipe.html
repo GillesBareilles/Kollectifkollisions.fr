@@ -1,0 +1,23 @@
+{{ define "main" }}
+{{ partial "titre.html" . }}
+{{- $p := .Params }}
+{{- range slice (dict "id" "artistique" "titre" "L’équipe artistique" "intro" $p.intro_artistique) (dict "id" "administrative" "titre" "L’équipe administrative" "intro" $p.intro_administrative) }}
+<section class="equipe {{ .id }}">
+  <h2>{{ .titre }}</h2>
+  <p class="intro">{{ .intro }}</p>
+  <ul>
+    {{- range where $p.membres "equipe" .id }}
+    <li>
+      {{ partial "photo.html" (dict "src" .photo "alt" (printf "Portrait de %s" .nom) "max" 800 "tailles" "12rem") }}
+      <div>
+        <h3>{{ .nom }}</h3>
+        <p class="role">{{ .role }}</p>
+        {{ .intro | $.Page.RenderString (dict "display" "block") }}
+        {{- with .bio }}<details><summary>Lire la suite</summary>{{ . | $.Page.RenderString (dict "display" "block") }}</details>{{ end }}
+      </div>
+    </li>
+    {{- end }}
+  </ul>
+</section>
+{{- end }}
+{{ end }}

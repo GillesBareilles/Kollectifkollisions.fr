@@ -1,0 +1,24 @@
+baseURL = "https://kollectifkollisions.fr/"
+locale = "fr-FR"
+defaultContentLanguage = "fr"
+title = "Kollectif Kollisions"
+timeZone = "Europe/Paris"
+# Les événements à venir ont une date future : il faut les publier quand même.
+buildFuture = true
+disableKinds = ["taxonomy", "term", "rss"]
+enableRobotsTXT = true
+
+[permalinks.page]
+creations = "/:contentbasename/"
+publics = "/:contentbasename/"
+
+[params]
+email = "contact@kollectifkollisions.fr"
+instagram = "https://www.instagram.com/kollectif.kollisions/"
+facebook = "https://www.facebook.com/profile.php?id=100094270391548"
+
+[imaging.webp]
+quality = 80
+
+[markup.goldmark.parser]
+wrapStandAloneImageWithinParagraph = false

@@ -1,0 +1,31 @@
+{{ define "main" }}
+<section class="une">
+  <div class="une-texte">
+    {{ partial "photo.html" (dict "src" "logo/logo-clair.png" "alt" "Kollectif Kollisions" "max" 800 "classe" "logo" "prioritaire" true "tailles" "12rem") }}
+    <h1>{{ .Params.accroche }}</h1>
+    <p>{{ .Params.sous_titre | htmlEscape | replaceRE "\n" "<br>" | safeHTML }}</p>
+    <a class="descendre" href="#agenda" aria-label="Voir l’agenda"></a>
+  </div>
+  <div class="une-photo">{{ partial "photo.html" (dict "src" .Params.image "alt" "Trois danseuses du collectif enlacées" "prioritaire" true "tailles" "(min-width: 48rem) 50vw, 100vw") }}</div>
+</section>
+{{- $aujourdhui := now.Format "2006-01-02" }}
+{{- $avenir := slice }}{{ $passes := slice }}
+{{- range (site.GetPage "/evenements").RegularPages }}
+  {{- $fin := .Date }}{{ with .Params.date_fin }}{{ $fin = time.AsTime . }}{{ end }}
+  {{- if ge ($fin.Format "2006-01-02") $aujourdhui }}{{ $avenir = $avenir | append . }}{{ else }}{{ $passes = $passes | append . }}{{ end }}
+{{- end }}
+<section class="frise" id="agenda">
+  <h2>Agenda</h2>
+  {{- with $avenir }}
+  {{ partial "frise.html" (dict "evenements" . "ordre" "asc") }}
+  {{- else }}
+  <p class="vide">Les prochaines dates seront annoncées ici. D’ici là, suivez-nous sur <a href="{{ site.Params.instagram }}">Instagram</a> ou <a href="{{ "adhesions-et-dons/" | relURL }}">adhérez pour recevoir la newsletter</a>.</p>
+  {{- end }}
+</section>
+{{- with $passes }}
+<section class="frise" id="retrospective">
+  <h2>Rétrospective</h2>
+  {{ partial "frise.html" (dict "evenements" . "ordre" "desc") }}
+</section>
+{{- end }}
+{{ end }}

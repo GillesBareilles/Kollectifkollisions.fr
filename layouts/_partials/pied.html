@@ -1,0 +1,24 @@
+<footer class="pied">
+  <div class="signature">
+    {{ partial "photo.html" (dict "src" "logo/logo-classique.png" "alt" "Kollectif Kollisions" "max" 800 "tailles" "10rem") }}
+    <p>Charte graphique et logo réalisés par Célia de Baros</p>
+  </div>
+  <div>
+    <h2>À propos</h2>
+    <ul>
+      {{- range slice "/le-kollectif-kollisions" "/lequipe" "/creations" "/nos-partenaires" "/mentions-legales" }}
+      {{- with site.GetPage . }}
+      <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+      {{- end }}{{ end }}
+    </ul>
+  </div>
+  <div>
+    <h2>Nous suivre</h2>
+    <ul>
+      <li><a href="{{ site.Params.facebook }}">Facebook</a></li>
+      <li><a href="{{ site.Params.instagram }}">Instagram</a></li>
+      <li><a href="{{ "adhesions-et-dons/" | relURL }}">Adhésions et dons</a></li>
+      <li><a href="{{ "contact/" | relURL }}">Contact</a></li>
+    </ul>
+  </div>
+</footer>

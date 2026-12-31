@@ -1,0 +1,10 @@
+{{ define "main" }}
+{{ partial "titre.html" . }}
+{{- $tous := sort (site.GetPage "/partenaires").RegularPages "Params.ordre" }}
+<section class="bande-partenaires">
+  <h2>Nos partenaires culturels</h2>
+  {{ partial "logos.html" (where $tous "Params.categorie" "culturel") }}
+  <h2>Nos partenaires territoriaux et mécènes</h2>
+  {{ partial "logos.html" (where $tous "Params.categorie" "territorial") }}
+</section>
+{{ end }}

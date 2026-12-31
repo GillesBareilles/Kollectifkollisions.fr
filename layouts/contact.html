@@ -1,0 +1,9 @@
+{{ define "main" }}
+{{ partial "titre.html" . }}
+<div class="corps centre">
+  {{ .Content }}
+  <p><a class="bouton" href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a></p>
+  <p>Pour suivre toute notre actualité : <a href="{{ site.Params.instagram }}">Instagram</a> et <a href="{{ site.Params.facebook }}">Facebook</a>.</p>
+  {{ partial "couverture.html" . }}
+</div>
+{{ end }}

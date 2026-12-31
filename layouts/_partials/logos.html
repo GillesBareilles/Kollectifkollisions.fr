@@ -1,0 +1,5 @@
+<ul class="logos">
+  {{- range . }}
+  <li{{ if .Params.fond_blanc }} class="fond-blanc"{{ end }}>{{ $img := partial "photo.html" (dict "src" .Params.logo "alt" .Title "max" 800 "tailles" "12rem") }}{{ with .Params.url_site }}<a href="{{ . }}">{{ $img | safeHTML }}</a>{{ else }}{{ $img | safeHTML }}{{ end }}</li>
+  {{- end }}
+</ul>

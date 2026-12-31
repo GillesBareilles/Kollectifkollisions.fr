@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {{- $titre := cond .IsHome (printf "%s – %s" site.Title .Params.accroche) (printf "%s – %s" .Title site.Title) }}
+  {{- $desc := .Description | default .Params.resume | default (.Summary | plainify | htmlUnescape | truncate 155) | default site.Home.Description }}
+  <title>{{ $titre }}</title>
+  <meta name="description" content="{{ $desc }}">
+  <link rel="canonical" href="{{ .Permalink }}">
+  <link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
+  <meta property="og:title" content="{{ $titre }}">
+  <meta property="og:description" content="{{ $desc }}">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:url" content="{{ .Permalink }}">
+  {{- $og := .Params.image }}{{ if or .IsHome (not $og) }}{{ $og = "/media/2020-08-20-04-14-44.jpeg" }}{{ end }}
+  {{- with resources.Get (strings.TrimPrefix "/" $og) }}
+  <meta property="og:image" content="{{ (.Fit "1200x1200 jpg").Permalink }}">
+  {{- end }}
+  {{- range slice "kodchasan-200" "kodchasan-400" "kodchasan-600" "wix-madefor-text" }}
+  {{- with resources.Get (printf "fonts/%s.woff2" .) }}{{ .Publish }}{{ end }}{{ end }}
+  <link rel="preload" href="{{ "fonts/kodchasan-200.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+  {{- $css := resources.Get "css/site.css" | minify | fingerprint }}
+  <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+</head>
+<body{{ if .IsHome }} class="accueil"{{ end }}>
+  <a class="evitement" href="#contenu">Aller au contenu</a>
+  {{ partial "entete.html" . }}
+  <main id="contenu">{{ block "main" . }}{{ end }}</main>
+  {{ partial "pied.html" . }}
+  {{- $js := resources.Get "js/site.js" | minify | fingerprint }}
+  <script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
+</body>
+</html>

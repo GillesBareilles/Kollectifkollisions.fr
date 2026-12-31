@@ -1,0 +1,15 @@
+{{- /* Photo principale et texte sur deux colonnes. La seconde colonne commence au deuxième
+       intertitre (##) ; s'il y en a moins de deux, la photo est à gauche et le texte à droite. */ -}}
+{{- $debut := "" }}{{ $suite := string .Content }}
+{{- $parties := split $suite "<h2" }}
+{{- if gt (len $parties) 2 }}
+  {{- $debut = delimit (first 2 $parties) "<h2" }}
+  {{- $suite = printf "<h2%s" (delimit (after 2 $parties) "<h2") }}
+{{- end }}
+<div class="corps colonnes">
+  <div>{{ partial "couverture.html" . }}{{ $debut | safeHTML }}</div>
+  <div>{{ $suite | safeHTML }}</div>
+  {{- with .Params.distribution }}
+  <p class="distribution">{{ . | htmlEscape | replaceRE "\n" "<br>" | safeHTML }}</p>
+  {{- end }}
+</div>

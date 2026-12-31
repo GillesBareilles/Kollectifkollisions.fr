@@ -1,0 +1,16 @@
+{{ define "main" }}
+{{ partial "titre.html" . }}
+<div class="corps centre">{{ .Content }}</div>
+<ul class="projets">
+  {{- $pages := .RegularPages }}
+  {{- if eq .Section "creations" }}{{ $pages = sort $pages "Params.annee" "desc" }}{{ else }}{{ $pages = sort $pages "Params.ordre" }}{{ end }}
+  {{- range $pages }}
+  <li><a href="{{ .RelPermalink }}">
+    {{ partial "photo.html" (dict "src" (.Params.vignette | default .Params.image) "alt" "" "max" 1200 "tailles" "(min-width: 48rem) 34rem, 100vw") }}
+    <h2>{{ .Title }}</h2>
+    {{- with .Params.annee }}<p>Création {{ . }}</p>{{ end }}
+    {{- with .Params.resume }}<p>{{ . }}</p>{{ end }}
+  </a></li>
+  {{- end }}
+</ul>
+{{ end }}

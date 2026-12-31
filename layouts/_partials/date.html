@@ -1,0 +1,12 @@
+{{- /* Date lisible en français, à partir de date, date_fin, heure ou date_texte */ -}}
+{{- $p := .Params -}}{{- $d := .Date -}}{{- $t := "" -}}
+{{- $jour := cond (eq $d.Day 1) "1er" (string $d.Day) -}}
+{{- if $p.date_texte -}}{{- $t = $p.date_texte -}}
+{{- else if $p.date_fin -}}
+  {{- $f := time.AsTime $p.date_fin -}}{{- $jf := cond (eq $f.Day 1) "1er" (string $f.Day) -}}
+  {{- if and (eq $d.Month $f.Month) (eq $d.Year $f.Year) -}}{{- $t = printf "%s – %s %s" $jour $jf (time.Format "January 2006" $f) -}}
+  {{- else if eq $d.Year $f.Year -}}{{- $t = printf "%s %s – %s %s" $jour (time.Format "January" $d) $jf (time.Format "January 2006" $f) -}}
+  {{- else -}}{{- $t = printf "%s %s – %s %s" $jour (time.Format "January 2006" $d) $jf (time.Format "January 2006" $f) -}}{{- end -}}
+{{- else -}}{{- $t = printf "%s %s" $jour (time.Format "January 2006" $d) -}}{{- end -}}
+{{- with $p.heure -}}{{- $t = printf "%s, %s" $t . -}}{{- end -}}
+{{- return $t -}}

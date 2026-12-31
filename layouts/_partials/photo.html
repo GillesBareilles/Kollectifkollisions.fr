@@ -1,0 +1,24 @@
+{{- /* Photo redimensionnée. Paramètres : src, alt, tailles (sizes), max, classe, prioritaire */ -}}
+{{- $src := strings.TrimPrefix "/" .src -}}
+{{- with resources.Get $src -}}
+  {{- $img := . -}}
+  {{- if eq .MediaType.SubType "svg" -}}
+<img src="{{ .RelPermalink }}" alt="{{ $.alt }}" loading="lazy">
+  {{- else -}}
+  {{- $max := $.max | default 1600 -}}
+  {{- $set := slice -}}{{- $defaut := $img -}}
+  {{- range slice 400 800 1200 1600 -}}
+    {{- if and (le . $max) (lt . $img.Width) -}}
+      {{- $r := $img.Resize (printf "%dx webp" .) -}}
+      {{- $set = $set | append (printf "%s %dw" $r.RelPermalink .) -}}{{- $defaut = $r -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if le $img.Width $max -}}
+    {{- $r := $img.Resize (printf "%dx webp" $img.Width) -}}
+    {{- $set = $set | append (printf "%s %dw" $r.RelPermalink $img.Width) -}}{{- $defaut = $r -}}
+  {{- end -}}
+<img src="{{ $defaut.RelPermalink }}" srcset="{{ delimit $set ", " }}" sizes="{{ $.tailles | default "100vw" }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="{{ $.alt }}"{{ with $.classe }} class="{{ . }}"{{ end }}{{ if $.prioritaire }} fetchpriority="high"{{ else }} loading="lazy"{{ end }}>
+  {{- end -}}
+{{- else -}}
+  {{- errorf "Image introuvable : %s" .src -}}
+{{- end -}}

@@ -1,0 +1,8 @@
+{{ define "main" }}
+{{ partial "titre.html" . }}
+{{- if or .Params.image .Params.colonnes }}
+{{ partial "colonnes.html" . }}
+{{- else }}
+<div class="corps">{{ .Content }}</div>
+{{- end }}
+{{ end }}

@@ -1,0 +1,42 @@
+{{ define "main" }}
+{{ partial "titre.html" . }}
+{{- if or .Params.duree .Params.annee .Params.public }}
+<dl class="fiche">
+  {{- with .Params.annee }}<div><dt>Création</dt><dd>{{ . }}</dd></div>{{ end }}
+  {{- with .Params.duree }}<div><dt>Durée</dt><dd>{{ . }}</dd></div>{{ end }}
+  {{- with .Params.public }}<div><dt>Public</dt><dd>{{ . }}</dd></div>{{ end }}
+</dl>
+{{- end }}
+{{ partial "colonnes.html" . }}
+{{- with .Params.video }}
+{{- $id := replaceRE `^.*(?:v=|youtu\.be/|embed/|shorts/)([A-Za-z0-9_-]{11}).*$` "$1" . }}
+<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/{{ $id }}" title="Vidéo : {{ $.Title }}" loading="lazy" allow="fullscreen; picture-in-picture; encrypted-media" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+{{- end }}
+{{- with .Params.historique }}
+<section class="historique">
+  <h2>Historique</h2>
+  {{- range sort . "quand" "desc" }}
+  {{- $h := . }}
+  <article>
+    <div>
+      <p class="quand">{{ $q := string .quand }}{{ if findRE `^\d{4}-\d{2}$` $q }}{{ time.Format "January 2006" (time.AsTime (printf "%s-01" $q)) }}{{ else }}{{ $q }}{{ end }}</p>
+      <h3>{{ replaceRE ` ([:»?!])|(«) ` "$2 $1" .titre }}</h3>
+      {{- with .details }}<p>{{ . | htmlEscape | replaceRE "\n" "<br>" | safeHTML }}</p>{{ end }}
+    </div>
+    {{- with .photos }}
+    <div class="galerie">
+      {{- range . }}<figure>{{ partial "photo.html" (dict "src" .image "alt" (.alt | default $h.titre) "max" 1200 "tailles" "(min-width: 48rem) 22rem, 50vw") }}{{ with .credit }}<figcaption>©{{ . }}</figcaption>{{ end }}</figure>{{ end -}}
+    </div>
+    {{- end }}
+  </article>
+  {{- end }}
+</section>
+{{- end }}
+{{- with .Params.partenaires }}
+<section class="bande-partenaires">
+  <h2>Les partenaires du spectacle</h2>
+  {{- $l := slice }}{{ range . }}{{ with site.GetPage (printf "/partenaires/%s" .) }}{{ $l = $l | append . }}{{ end }}{{ end }}
+  {{ partial "logos.html" $l }}
+</section>
+{{- end }}
+{{ end }}

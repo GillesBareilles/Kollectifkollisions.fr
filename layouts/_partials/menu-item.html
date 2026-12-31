@@ -1,0 +1,11 @@
+{{- $ici := .ici -}}
+<li{{ if .enfants }} class="parent"{{ end }}>
+  <a href="{{ .p.RelPermalink }}"{{ if eq .p $ici }} aria-current="page"{{ end }}>{{ .p.Title }}</a>
+  {{- with .enfants }}
+  <ul>
+    {{- range . }}
+    <li><a href="{{ .RelPermalink }}"{{ if eq . $ici }} aria-current="page"{{ end }}>{{ .Title }}</a></li>
+    {{- end }}
+  </ul>
+  {{- end }}
+</li>

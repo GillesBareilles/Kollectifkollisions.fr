@@ -1,0 +1,15 @@
+{{- $ici := . -}}
+<header class="entete">
+  <a class="marque" href="{{ site.Home.RelPermalink }}" aria-label="Kollectif Kollisions, accueil">{{ partial "photo.html" (dict "src" "logo/k-coin.png" "alt" "" "max" 800 "prioritaire" true "tailles" "8rem") }}</a>
+  <button class="bouton-menu" aria-expanded="false" aria-controls="menu">Menu</button>
+  <nav id="menu" aria-label="Menu principal">
+    <ul>
+      {{- $kol := site.GetPage "/le-kollectif-kollisions" }}
+      {{ partial "menu-item.html" (dict "ici" $ici "p" $kol "enfants" (slice (site.GetPage "/lequipe") (site.GetPage "/nos-partenaires"))) }}
+      {{ partial "menu-item.html" (dict "ici" $ici "p" (site.GetPage "/creations") "enfants" (sort (site.GetPage "/creations").RegularPages "Params.annee" "desc")) }}
+      {{ partial "menu-item.html" (dict "ici" $ici "p" (site.GetPage "/publics") "enfants" (sort (site.GetPage "/publics").RegularPages "Params.ordre")) }}
+      {{ partial "menu-item.html" (dict "ici" $ici "p" (site.GetPage "/adhesions-et-dons") "enfants" slice) }}
+      {{ partial "menu-item.html" (dict "ici" $ici "p" (site.GetPage "/contact") "enfants" slice) }}
+    </ul>
+  </nav>
+</header>

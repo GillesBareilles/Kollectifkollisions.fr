@@ -1,0 +1,164 @@
+# Formulaires d'édition affichés par Pages CMS (https://app.pagescms.org)
+media:
+  input: assets/media
+  output: /media
+  categories: [image]
+
+content:
+  - name: evenements
+    label: Agenda et rétrospective
+    type: collection
+    path: content/evenements
+    exclude: [_index.md]
+    filename: '{date}-{primary}.md'
+    view:
+      fields: [title, categorie, date]
+      primary: title
+      sort: [date, title]
+      search: [title, categorie]
+      default: { sort: date, order: desc }
+    fields:
+      - { name: title, label: Titre, type: string, required: true }
+      - name: categorie
+        label: Type
+        type: select
+        required: true
+        options:
+          values: [Spectacle, Résidence, Bal Kollisions, Soirée Kollisions, EAC, Collaboration, Le Kollectif]
+      - { name: date, label: Date (ou premier jour), type: date, required: true, description: "L'événement passe tout seul de l'agenda à la rétrospective une fois terminé." }
+      - { name: date_fin, label: Dernier jour, type: date, default: "", description: Seulement si l'événement dure plusieurs jours. }
+      - { name: heure, label: Heure, type: string, description: "Par exemple : 20h30" }
+      - { name: date_texte, label: Date affichée, type: string, description: "Facultatif, remplace la date affichée. Par exemple : Avril 2026" }
+      - { name: image, label: Photo, type: image }
+      - { name: body, label: Texte, type: rich-text }
+
+  - name: creations
+    label: Nos créations
+    type: collection
+    path: content/creations
+    exclude: [_index.md]
+    filename: '{primary}.md'
+    view: { fields: [title, annee], primary: title, default: { sort: annee, order: desc } }
+    fields:
+      - { name: title, label: Titre, type: string, required: true }
+      - { name: annee, label: Année de création, type: number, required: true }
+      - { name: resume, label: Résumé en une phrase, type: string }
+      - { name: image, label: Grande photo en haut de page, type: image, required: true }
+      - { name: credit, label: Crédit de la grande photo, type: string, description: Sans le signe © }
+      - { name: vignette, label: Photo dans la liste des créations, type: image }
+      - { name: duree, label: Durée, type: string }
+      - { name: public, label: Public, type: string }
+      - { name: distribution, label: Distribution, type: text }
+      - { name: video, label: Lien YouTube, type: string }
+      - name: partenaires
+        label: Partenaires
+        type: reference
+        options: { collection: partenaires, multiple: true, value: '{basename}', label: '{primary}', search: fields.title }
+      - { name: body, label: Texte, type: rich-text }
+      - &historique
+        name: historique
+        label: Historique
+        type: object
+        list: { collapsible: { collapsed: true, summary: '{quand} {titre}' } }
+        fields:
+          - { name: titre, label: Titre, type: string, required: true }
+          - name: quand
+            label: Quand
+            type: string
+            required: true
+            description: "Année et mois (2026-09), ou année seule (2026)"
+            pattern: '^\d{4}(-(0[1-9]|1[0-2]))?$'
+          - { name: details, label: Lieu et artistes, type: text }
+          - name: photos
+            label: Photos
+            type: object
+            list: true
+            fields:
+              - { name: image, label: Photo, type: image, required: true }
+              - { name: credit, label: Crédit, type: string, description: Sans le signe © }
+              - { name: alt, label: Description pour les personnes malvoyantes, type: string }
+
+  - name: publics
+    label: Avec les publics
+    type: collection
+    path: content/publics
+    exclude: [_index.md]
+    filename: '{primary}.md'
+    view: { fields: [title, ordre], primary: title, default: { sort: ordre, order: asc } }
+    fields:
+      - { name: title, label: Titre, type: string, required: true }
+      - { name: ordre, label: Position dans le menu, type: number, required: true }
+      - { name: image, label: Grande photo en haut de page, type: image, required: true }
+      - { name: credit, label: Crédit de la grande photo, type: string, description: Sans le signe © }
+      - { name: vignette, label: Photo dans la liste, type: image }
+      - { name: body, label: Texte, type: rich-text }
+      - *historique
+
+  - name: partenaires
+    label: Partenaires
+    type: collection
+    path: content/partenaires
+    exclude: [_index.md]
+    filename: '{primary}.md'
+    view: { fields: [title, categorie, ordre], primary: title, default: { sort: ordre, order: asc } }
+    fields:
+      - { name: title, label: Nom, type: string, required: true }
+      - { name: categorie, label: Type, type: select, required: true, options: { values: [culturel, territorial] } }
+      - { name: url_site, label: Site web, type: string }
+      - { name: logo, label: Logo, type: image, required: true, description: Une version claire du logo est plus lisible sur le fond violet. }
+      - { name: fond_blanc, label: Afficher sur fond blanc, type: boolean, default: false, description: À cocher si le logo est foncé. }
+      - { name: ordre, label: Position, type: number, required: true }
+
+  - name: equipe
+    label: L'équipe
+    type: file
+    path: content/lequipe.md
+    fields:
+      - { name: title, label: Titre, type: string, required: true }
+      - { name: layout, type: string, hidden: true, default: equipe }
+      - { name: intro_artistique, label: Présentation de l'équipe artistique, type: text }
+      - { name: intro_administrative, label: Présentation de l'équipe administrative, type: text }
+      - name: membres
+        label: Membres
+        type: object
+        list: { collapsible: { collapsed: true, summary: '{nom}' } }
+        fields:
+          - { name: nom, label: Nom, type: string, required: true }
+          - { name: role, label: Rôle, type: string }
+          - { name: equipe, label: Équipe, type: select, required: true, options: { values: [artistique, administrative] } }
+          - { name: photo, label: Portrait, type: image, required: true }
+          - { name: intro, label: Premières lignes, type: text }
+          - { name: bio, label: Suite de la biographie, type: text }
+
+  - name: accueil
+    label: Haut de la page d'accueil
+    type: file
+    path: content/_index.md
+    fields:
+      - { name: title, label: Nom du site, type: string, required: true }
+      - { name: accroche, label: Accroche, type: string, required: true }
+      - { name: sous_titre, label: Sous-titre, type: text }
+      - { name: image, label: Photo, type: image, required: true }
+      - { name: description, label: Description pour Google, type: text }
+
+  - name: kollectif
+    label: Le Kollectif Kollisions
+    type: file
+    path: content/le-kollectif-kollisions.md
+    fields:
+      - { name: title, label: Titre, type: string, required: true }
+      - { name: image, label: Grande photo, type: image }
+      - { name: credit, label: Crédit de la photo, type: string }
+      - { name: body, label: Texte, type: rich-text }
+
+  - name: adhesions
+    label: Adhésions et dons
+    type: file
+    path: content/adhesions-et-dons.md
+    fields:
+      - { name: title, label: Titre, type: string, required: true }
+      - { name: body, label: Texte, type: rich-text }
+
+settings:
+  content:
+    merge: true

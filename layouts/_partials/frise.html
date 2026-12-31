@@ -1,0 +1,11 @@
+{{- /* Événements regroupés par année ; seule la première année est dépliée dans la rétrospective. Paramètres : evenements, ordre (asc ou desc) */ -}}
+{{- $annees := slice }}{{ range .evenements }}{{ $annees = $annees | append .Date.Year }}{{ end -}}
+<div class="fil">
+  {{- range $i, $a := sort (uniq $annees) "value" .ordre }}
+  {{- $evs := slice }}{{ range $.evenements }}{{ if eq .Date.Year $a }}{{ $evs = $evs | append . }}{{ end }}{{ end }}
+  <details{{ if or (eq $i 0) (eq $.ordre "asc") }} open{{ end }}>
+    <summary><h3>{{ $a }}</h3> <span>{{ len $evs }} {{ cond (gt (len $evs) 1) "dates" "date" }}</span></summary>
+    <ol>{{ range sort $evs "Date" $.ordre }}{{ partial "evenement.html" . }}{{ end }}</ol>
+  </details>
+  {{- end }}
+</div>

@@ -1,0 +1,9 @@
+<li class="evenement">
+  <p class="categorie">{{ .Params.categorie }}</p>
+  <h4>{{ .Title }}</h4>
+  <p class="quand">{{ partial "date.html" . }}</p>
+  {{ .Content }}
+  {{- with .Params.image }}
+  {{ partial "photo.html" (dict "src" . "alt" (printf "%s, %s" $.Title (partial "date.html" $)) "max" 1200 "tailles" "(min-width: 60rem) 27rem, 100vw") }}
+  {{- end }}
+</li>
