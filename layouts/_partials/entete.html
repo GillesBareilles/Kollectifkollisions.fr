@@ -5,9 +5,9 @@
   <nav id="menu" aria-label="Menu principal">
     <ul>
       {{- $kol := site.GetPage "/le-kollectif-kollisions" }}
-      {{ partial "menu-item.html" (dict "ici" $ici "p" $kol "enfants" (slice (site.GetPage "/lequipe") (site.GetPage "/nos-partenaires"))) }}
-      {{ partial "menu-item.html" (dict "ici" $ici "p" (site.GetPage "/creations") "enfants" (sort (site.GetPage "/creations").RegularPages "Params.annee" "desc")) }}
-      {{ partial "menu-item.html" (dict "ici" $ici "p" (site.GetPage "/publics") "enfants" (sort (site.GetPage "/publics").RegularPages "Params.ordre")) }}
+      {{ partial "menu-item.html" (dict "ici" $ici "p" $kol "titre" "Le Kollectif" "premier" "Notre démarche" "enfants" (slice (site.GetPage "/lequipe") (site.GetPage "/nos-partenaires"))) }}
+      {{ partial "menu-item.html" (dict "ici" $ici "p" (site.GetPage "/creations") "enfants" slice) }}
+      {{ partial "menu-item.html" (dict "ici" $ici "p" (site.GetPage "/publics") "enfants" slice) }}
       {{ partial "menu-item.html" (dict "ici" $ici "p" (site.GetPage "/adhesions-et-dons") "enfants" slice) }}
       {{ partial "menu-item.html" (dict "ici" $ici "p" (site.GetPage "/contact") "enfants" slice) }}
     </ul>

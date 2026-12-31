@@ -20,7 +20,7 @@ historique:
   - titre: "École d’Angerville"
     quand: "2026"
     details: |-
-      Angerville (69)
+      Angerville (91)
       Thème : Debout
     photos:
       - image: "/media/2026-01-23-10-05-25-edited.jpg"

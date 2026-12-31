@@ -81,7 +81,7 @@ historique:
         credit: "Gilles Bareilles"
       - image: "/media/IMG-20250520-WA0001-edited-1.jpg"
         credit: "Gilles Bareilles"
-  - titre: "Festival « Avoir Vingt Ans »"
+  - titre: "Festival « Avoir Vingt Temps »"
     quand: "2024-06"
     details: "Organisé par la bibliothèque le Verbe Être (38700)"
     photos:

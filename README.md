@@ -5,7 +5,7 @@ Site statique construit avec [Hugo](https://gohugo.io). Voir le site en local :
     hugo server        # version « extended », puis ouvrir http://localhost:1313
 
 - `content/evenements/` : un fichier par date. L'agenda et la rétrospective se remplissent tout seuls selon la date.
-- `content/creations/` et `content/publics/` : un fichier par projet, ajouté automatiquement au menu.
+- `content/creations/` et `content/publics/` : un fichier par projet, ajouté automatiquement à la page de sa rubrique.
   Dans le texte, la seconde colonne commence au deuxième intertitre (`##`).
 - `content/partenaires/`, `content/lequipe.md` et les autres pages.
 - `assets/media/` : photos, redimensionnées automatiquement à la construction.

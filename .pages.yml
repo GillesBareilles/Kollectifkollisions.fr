@@ -87,7 +87,7 @@ content:
     view: { fields: [title, ordre], primary: title, default: { sort: ordre, order: asc } }
     fields:
       - { name: title, label: Titre, type: string, required: true }
-      - { name: ordre, label: Position dans le menu, type: number, required: true }
+      - { name: ordre, label: Position dans la liste, type: number, required: true }
       - { name: image, label: Grande photo en haut de page, type: image, required: true }
       - { name: credit, label: Crédit de la grande photo, type: string, description: Sans le signe © }
       - { name: vignette, label: Photo dans la liste, type: image }

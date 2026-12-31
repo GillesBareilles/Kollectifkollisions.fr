@@ -1,3 +1,3 @@
 {{- with .Params.image }}
-<figure class="couverture">{{ partial "photo.html" (dict "src" . "alt" $.Title "prioritaire" true "tailles" "(min-width: 48rem) 34rem, 100vw") }}{{ with $.Params.credit }}<figcaption>©{{ . }}</figcaption>{{ end }}</figure>
+<figure class="couverture">{{ partial "photo.html" (dict "src" . "alt" $.Title "prioritaire" true "tailles" "(min-width: 48rem) 45rem, 100vw") }}{{ with $.Params.credit }}<figcaption>©{{ . }}</figcaption>{{ end }}</figure>
 {{- end }}

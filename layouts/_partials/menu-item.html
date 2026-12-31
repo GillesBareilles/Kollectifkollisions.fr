@@ -1,8 +1,12 @@
+{{- /* Paramètres : ici, p, enfants ; facultatifs : titre (libellé dans le menu), premier (libellé d'un premier sous-lien vers p) */ -}}
 {{- $ici := .ici -}}
 <li{{ if .enfants }} class="parent"{{ end }}>
-  <a href="{{ .p.RelPermalink }}"{{ if eq .p $ici }} aria-current="page"{{ end }}>{{ .p.Title }}</a>
+  <a href="{{ .p.RelPermalink }}"{{ if eq .p $ici }} aria-current="page"{{ end }}>{{ .titre | default .p.Title }}</a>
   {{- with .enfants }}
   <ul>
+    {{- with $.premier }}
+    <li><a href="{{ $.p.RelPermalink }}"{{ if eq $.p $ici }} aria-current="page"{{ end }}>{{ . }}</a></li>
+    {{- end }}
     {{- range . }}
     <li><a href="{{ .RelPermalink }}"{{ if eq . $ici }} aria-current="page"{{ end }}>{{ .Title }}</a></li>
     {{- end }}

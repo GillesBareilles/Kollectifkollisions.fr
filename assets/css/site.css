@@ -10,7 +10,8 @@
   --creme:#fff0d4; /* liens, comme sur l'ancien site */
   --titres:Kodchasan,"Century Gothic",Futura,sans-serif;
   --texte:"Wix Madefor Text","Avenir Next","Segoe UI",sans-serif;
-  --marge:clamp(1.25rem,5vw,4rem);
+  --marge:clamp(1.25rem,5vw,2.5rem);
+  --large:92rem; /* largeur maximale des pages de projet : colonnes, vidéo, historique */
   --entete:4.75rem;
 }
 *{box-sizing:border-box}
@@ -50,7 +51,7 @@ figcaption{font-size:.875rem;margin-top:.4rem;color:var(--jaune)}
 }
 
 /* Accueil */
-.une{background:#000;display:grid;align-items:end;overflow:hidden}
+.une{margin-top:1.2rem;background:#000;display:grid;align-items:end;overflow:hidden}
 .une-texte{padding:2rem var(--marge);align-self:center}
 .une h1,.une p{text-transform:uppercase;font-family:var(--titres);line-height:1.1;letter-spacing:-.03em;margin:0}
 .une h1{font-size:clamp(1.9rem,3.1vw,3.25rem);font-weight:600}
@@ -104,7 +105,7 @@ figcaption{font-size:.875rem;margin-top:.4rem;color:var(--jaune)}
 .corps img{width:100%;border:1px solid var(--jaune)}
 .centre{text-align:center}
 .centre .couverture{max-width:28rem;margin:2.5rem auto 0}
-.colonnes{max-width:calc(70rem + 2*var(--marge))}
+.colonnes{max-width:calc(var(--large) + 2*var(--marge))}
 .colonnes>div>:first-child{margin-top:0}
 @media (min-width:48rem){.colonnes{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem 3rem}}
 @media (max-width:47.99rem){.colonnes>div+div>h2:first-child{margin-top:2.25rem}}
@@ -113,10 +114,10 @@ figcaption{font-size:.875rem;margin-top:.4rem;color:var(--jaune)}
 .fiche div{border-left:4px solid var(--jaune);padding-left:.9rem}
 .fiche dt{font-size:.9375rem;color:var(--jaune)}
 .fiche dd{margin:0;font-weight:700}
-.video{max-width:calc(60rem + 2*var(--marge));margin:0 auto 3.5rem;padding:0 var(--marge)}
+.video{max-width:calc(var(--large) + 2*var(--marge));margin:0 auto 3.5rem;padding:0 var(--marge)}
 .video iframe{width:100%;aspect-ratio:16/9;border:0;display:block;background:#000}
 .historique{background:var(--lilas);color:var(--encre);padding:clamp(3rem,6vw,5rem) var(--marge)}
-.historique>*{max-width:70rem;margin-inline:auto}
+.historique>*{max-width:var(--large);margin-inline:auto}
 .historique h2{font-weight:400;color:var(--prune);font-size:clamp(2rem,4vw,3rem)}
 .historique article{padding:2rem 0;border-top:1px solid var(--violet);margin-top:2rem}
 .historique article+article{margin-top:0}

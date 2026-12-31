@@ -6,7 +6,7 @@ credit: "Matthieu Barnay"
 vignette: "/media/KOLLISIONS-339.jpg"
 historique:
   - titre: "Soirée Kollisions #1 : vidéo mapping et danse"
-    quand: "2026-07"
+    quand: "2026-09"
     details: |-
       Petit Bistro de Venon, Venon (38610)
       Artiste rencontré : Guillaume Duponchel – Névoa Studio
